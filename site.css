@@ -127,7 +127,8 @@ section{padding:clamp(64px,7vw,96px) 0}
 .stars svg{width:22px;height:22px}
 .proof .big .stars svg{width:26px;height:26px}
 .proof .k{font-size:19px;color:#fff;font-weight:600;margin:10px 0 22px}
-.proof blockquote{margin:0 0 24px;padding-left:18px;border-left:3px solid var(--gold);font-size:18px;line-height:1.55;color:#fff}
+.proof blockquote{position:relative;margin:0 0 24px;padding-top:30px;font-size:18px;line-height:1.55;color:#fff}
+.proof blockquote::before{content:"\201C";position:absolute;left:-2px;top:-14px;font-size:64px;line-height:1;font-weight:800;color:var(--gold)}
 .proof blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:15px;color:rgba(255,255,255,.75)}
 .chiprow{display:flex;gap:10px;flex-wrap:wrap}
 .gchip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15.5px;text-decoration:none;transition:transform .25s var(--ease)}
