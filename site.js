@@ -6,18 +6,14 @@ const GOOGLE = 'https://www.google.com/maps/place/?q=place_id:ChIJnfhpdMoAjykRFF
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
 const stars = () => `<span class="stars" role="img" aria-label="5 out of 5 stars">${STAR.repeat(5)}</span>`;
 
-/* Real Google reviews (13, all 5 stars, all answered; re-read 2026-12-19). Summaries are in our words. */
+/* Real Google reviews (all 5 stars; re-read 2026-12-19). Summaries are in our words. */
 const REVIEWS = {
  victoria:['VB','Victoria B.','Dec 2026','Shutters she loves','Victoria says Bobby was easy to work with and very thorough, and she would rate the company above five stars if she could.'],
  karen:['KC','Karen C.','Dec 2026','Installed in about an hour','Karen says Bobby helped her choose shades that look beautiful and fit her budget, and the whole install took about an hour.'],
  nancy:['NC','Nancy C.','Nov 2026','Prompt, neat and honest','Nancy says Bobby and Michael are prompt, do a neat installation and are honest.'],
  el:['EL','E. L.','Aug 2026','He listened first','E. L. says Bobby listened to what they wanted, and his suggestions from years of experience were spot on.'],
- ben:['BW','Ben W.','May 2026','A fair price on a repair','Ben says Bobby repaired blinds another company would not stand behind, at a good price. Now they want all their blinds redone.'],
- mickey:['MM','Mickey M.','Apr 2026','On time, with samples','Mickey says Bobby fixed another company\'s faulty shutter install, then came back on time with samples for new blinds.'],
- rebecca:['RN','Rebecca N.','Feb 2026','Saved the old blinds','Rebecca says Bobby came out fast and fixed her patio blinds instead of selling her new ones.'],
  aryanna:['AR','Aryanna R.','Feb 2026','Attention to detail','Aryanna used the free consultation and installation, and says Bobby pays close attention to detail.'],
- zach:['ZH','Zach H.','Feb 2026','Professional and trustworthy','Zach says Bobby does great work and is professional and trustworthy.'],
- mary:['MC','Mary C.','Jan 2026','Quick to fix it','Mary says Bobby was responsive, timely and knowledgeable when he fixed their blinds.']
+ zach:['ZH','Zach H.','Feb 2026','Professional and trustworthy','Zach says Bobby does great work and is professional and trustworthy.']
 };
 const card = id => { const [i,n,d,h,t] = REVIEWS[id];
  return `<article class="rcard">${stars()}<h3>${h}</h3><p>${t}</p><div class="who"><span class="av" aria-hidden="true">${i}</span><span><b>${n}</b><br>Google · ${d}</span><a href="${GOOGLE}" target="_blank" rel="noopener" aria-label="Read ${n}'s review on Google">Read it</a></div></article>`; };
@@ -86,6 +82,92 @@ if (!reduce && 'IntersectionObserver' in window) {
  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
  rv.forEach(el => io.observe(el));
 } else rv.forEach(el => el.classList.add('in'));
+
+/* ---------- premium motion ---------- */
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+/* dust motes drifting in the sunlight */
+document.querySelectorAll('.motes').forEach(m => {
+ if (reduce) return;
+ const n = innerWidth < 620 ? 8 : 16;
+ for (let i = 0; i < n; i++) {
+  const d = document.createElement('i');
+  d.style.cssText = `left:${40 + Math.random() * 58}%;top:${Math.random() * 90}%;--s:${(1.5 + Math.random() * 3).toFixed(1)}px;--t:${(10 + Math.random() * 12).toFixed(1)}s;--dl:-${(Math.random() * 20).toFixed(1)}s;--dx:${(Math.random() * 60 - 30).toFixed(0)}px`;
+  m.appendChild(d);
+ }
+});
+
+/* headlines rise in word by word */
+document.querySelectorAll('.hh__title, .phero h1').forEach(h => {
+ const walk = node => [...node.childNodes].forEach(c => {
+  if (c.nodeType === 3) {
+   const frag = document.createDocumentFragment();
+   c.textContent.split(/(\s+)/).forEach(w => {
+    if (!w) return;
+    if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+    const o = document.createElement('span'); o.className = 'w';
+    const i = document.createElement('span'); i.textContent = w; o.appendChild(i); frag.appendChild(o);
+   });
+   c.replaceWith(frag);
+  } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+ });
+ walk(h);
+ h.querySelectorAll('.w').forEach((w, k) => w.style.setProperty('--i', k));
+});
+
+/* count-up on the 5.0 rating */
+const counters = document.querySelectorAll('[data-count]');
+if (!reduce && 'IntersectionObserver' in window) {
+ const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, to = parseFloat(el.dataset.count), t0 = performance.now(), dur = 1400;
+  const tick = now => { const p = Math.min(1, (now - t0) / dur), v = to * (1 - Math.pow(1 - p, 3)); el.textContent = v.toFixed(1); if (p < 1) requestAnimationFrame(tick); };
+  el.textContent = '0.0'; requestAnimationFrame(tick);
+ }), {threshold: .6});
+ counters.forEach(c => cio.observe(c));
+}
+
+/* soft spotlight that follows the cursor on dark panels */
+if (fine && !reduce) document.querySelectorAll('.spot, .proof .panel, .motor .panel, .bookbox .pitch').forEach(el => {
+ el.classList.add('spot');
+ const g = document.createElement('span'); g.className = 'glow'; g.setAttribute('aria-hidden', 'true'); el.prepend(g);
+ el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+});
+
+/* product cards tilt toward the cursor, with a glare highlight */
+if (fine && !reduce) document.querySelectorAll('.pcard, .glass > div, .trio > div').forEach(c => {
+ const glare = document.createElement('span'); glare.className = 'glare'; glare.setAttribute('aria-hidden', 'true'); c.appendChild(glare);
+ c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  c.style.setProperty('--rx', ((.5 - y) * 8).toFixed(2) + 'deg'); c.style.setProperty('--ry', ((x - .5) * 10).toFixed(2) + 'deg');
+  c.style.setProperty('--gx', (x * 100) + '%'); c.style.setProperty('--gy', (y * 100) + '%'); c.classList.add('tilting');
+ });
+ c.addEventListener('pointerleave', () => { c.classList.remove('tilting'); c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+});
+
+/* gentle parallax on wide photo bands */
+const pars = [...document.querySelectorAll('[data-par]')];
+if (pars.length && !reduce) {
+ let ticking = false;
+ const par = () => { ticking = false; pars.forEach(p => { const r = p.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; p.style.translate = `0 ${(k * -70).toFixed(1)}px`; }); };
+ addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(par); } }, {passive: true}); par();
+}
+
+/* motorized screen demo */
+document.querySelectorAll('[data-screen]').forEach(box => {
+ const r = box.querySelector('input[type=range]'), out = box.querySelector('output');
+ const words = v => v < 8 ? ['Up · full sun', 'Screen up'] : v < 45 ? ['Partly down · less glare', 'Screen partly down'] : v < 85 ? ['Mostly down · soft shade', 'Screen mostly down'] : ['Down · shade and privacy', 'Screen all the way down'];
+ const set = v => { box.style.setProperty('--drop', (v / 100).toFixed(3)); const [a, b] = words(v); out.textContent = a; r.setAttribute('aria-valuetext', b); };
+ r.addEventListener('input', () => set(+r.value)); set(+r.value);
+ if (reduce || !('IntersectionObserver' in window)) return;
+ const sio = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; sio.disconnect();
+  const t0 = performance.now(), to = 78, dur = 2600;
+  const step = now => { if (r.dataset.touched) return; const p = Math.min(1, (now - t0) / dur), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; r.value = Math.round(to * e); set(+r.value); if (p < 1) requestAnimationFrame(step); };
+  setTimeout(() => requestAnimationFrame(step), 600);
+ }, {threshold: .5});
+ r.addEventListener('pointerdown', () => r.dataset.touched = 1); r.addEventListener('keydown', () => r.dataset.touched = 1);
+ sio.observe(box);
+});
 
 /* booking form (mockup: nothing is sent) */
 document.querySelectorAll('.form').forEach(box => {
