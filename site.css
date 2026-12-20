@@ -480,3 +480,5 @@ fieldset.field{border:0;margin:0 0 16px;padding:0}
  .slats::before{display:none}
  .js .slats img{scale:1}
 }
+/* SunPro line group labels (2026-12-20) */
+.deep .glh{font-family:'Figtree',system-ui,sans-serif;color:#f6c52a;font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin:36px 0 14px}
