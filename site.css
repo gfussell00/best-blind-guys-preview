@@ -186,6 +186,8 @@ section{padding:clamp(72px,9vw,120px) 0}
 .route .s{font:500 15px 'Figtree',sans-serif;fill:var(--soft)}
 .route .home{fill:var(--red)}
 .route ol{display:none}
+.route .also{margin-top:36px;max-width:70ch;color:var(--soft)}
+.route .also b{color:var(--ink)}
 .route .foot{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin-top:34px}
 .route .foot p{color:var(--soft)}
 
