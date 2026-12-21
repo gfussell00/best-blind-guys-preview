@@ -504,3 +504,32 @@ fieldset.field{border:0;margin:0 0 16px;padding:0}
  .jobs,.jobs.three{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:4px 18px 18px;scrollbar-width:none}
  .jobs li{flex:0 0 74%;scroll-snap-align:center}
 }
+
+/* ---------- pages built from content files (2026-12-21) ---------- */
+.prose{max-width:68ch}.prose p{color:var(--soft)}.prose p+p{margin-top:16px}.prose b{color:var(--ink)}
+.prose ul{margin:18px 0 0;padding-left:22px;color:var(--soft)}.prose li+li{margin-top:8px}
+.picks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.picks li{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow)}
+.picks h3{font-size:22px;margin-bottom:8px}.picks p{color:var(--soft);font-size:17px}
+.linkband{padding-block:clamp(40px,5vw,64px)}.linkband h2{font-size:clamp(28px,3vw,38px);margin-bottom:8px}.linkband p{color:var(--soft)}
+.linkpills{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.linkpills a{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:999px;border:1px solid var(--rule);background:#fff;font-weight:600;text-decoration:none;transition:border-color .2s,background .2s}
+.linkpills a:hover{border-color:var(--navy);background:var(--sea)}
+.sources{padding-block:28px}.sources h2{font:700 17px 'Figtree',sans-serif;letter-spacing:0;color:var(--ink);margin-bottom:10px}
+.sources ul{margin:0;padding-left:20px;font-size:15px;color:var(--soft);columns:2;gap:40px}
+.byline{font-size:15px;color:var(--soft);margin:-14px 0 28px}
+.aph{font-size:28px;margin-top:40px}
+.site-foot .fg{margin-top:26px}
+.mnav{display:none;position:relative}
+.mnav summary{list-style:none;width:48px;height:48px;border:2px solid var(--navy);border-radius:14px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav i{width:20px;height:2px;background:var(--navy);border-radius:2px}
+.mnav nav{position:absolute;right:0;top:58px;width:min(300px,80vw);background:#fff;border:1px solid var(--rule);border-radius:18px;box-shadow:0 24px 60px -18px rgba(5,58,92,.45);padding:10px;display:grid}
+.mnav nav a{padding:13px 16px;border-radius:12px;font-weight:600;font-size:18px;text-decoration:none}
+.mnav nav a:hover,.mnav nav a[aria-current=page]{background:var(--sea)}
+@media (max-width:1180px){.menu{gap:20px;font-size:16px}.head-call span{display:none}}
+@media (max-width:980px){.mnav{display:block}.picks{grid-template-columns:1fr 1fr}.sources ul{columns:1}}
+@media (max-width:620px){.mnav{margin-inline-start:auto}.picks{grid-template-columns:1fr}}
+
+/* text sections: heading left, words right, so wide screens have no empty half */
+@media (min-width:981px){.duo{display:grid;grid-template-columns:5fr 7fr;gap:16px 64px;align-items:start}.duo .head{margin-bottom:0}.duo .prose{padding-top:10px}.duo .prose p,.duo .prose li{font-size:19px}}

@@ -4,23 +4,8 @@ const GOOGLE = 'https://www.google.com/maps/place/?q=place_id:ChIJnfhpdMoAjykRFF
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
 const stars = () => `<span class="stars" role="img" aria-label="5 out of 5 stars">${STAR.repeat(5)}</span>`;
 
-/* Real Google reviews (all 5 stars; re-read 2026-12-19). Summaries are in our words, not quotes. */
-const REVIEWS = {
- victoria:['VB','Victoria B.','Dec 2026','Shutters she loves','Victoria says Bobby was easy to work with and very thorough, and she would rate the company above five stars if she could.'],
- karen:['KC','Karen C.','Dec 2026','Installed in about an hour','Karen says Bobby helped her choose shades that look beautiful and fit her budget, and the whole install took about an hour.'],
- nancy:['NC','Nancy C.','Oct 2026','Prompt, neat and honest','Nancy says Bobby and Michael are prompt, do a neat installation and are honest.'],
- el:['EL','E. L.','Jul 2026','He listened first','E. L. says Bobby listened to what they wanted, and his suggestions from years of experience were spot on.'],
- aryanna:['AR','Aryanna R.','Feb 2026','Attention to detail','Aryanna used the free consultation and installation, and says Bobby pays close attention to detail.'],
- zach:['ZH','Zach H.','Feb 2026','Professional and trustworthy','Zach says Bobby does great work and is professional and trustworthy.']
-};
-const card = id => { const [i,n,d,h,t] = REVIEWS[id];
- return `<article class="rcard">${stars()}<h3>${h}</h3><p>${t}</p><div class="who"><span class="av" aria-hidden="true">${i}</span><span><b>${n}</b><br>Google · ${d}</span><a href="${GOOGLE}" target="_blank" rel="noopener" aria-label="Read ${n}'s review on Google">Read it</a></div></article>`; };
-const pull = id => { const [i,n,d,h,t] = REVIEWS[id];
- return `<article class="pull"><span class="av" aria-hidden="true">${i}</span><div>${stars()}<h3>${h}</h3><p>${t}</p><small>${n} on Google, ${d} · <a href="${GOOGLE}" target="_blank" rel="noopener">Read the review</a></small></div></article>`; };
-
 const ARROW = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 document.querySelectorAll('[data-rail]').forEach(el => {
- el.innerHTML = Object.keys(REVIEWS).map(id => card(id)).join('');
  const nav = document.querySelector(el.dataset.rail); if (!nav) return;
  nav.innerHTML = `<span>Swipe or use the arrows</span><button type="button" aria-label="Previous reviews">${ARROW('M15 5l-7 7 7 7')}</button><button type="button" aria-label="More reviews">${ARROW('M9 5l7 7-7 7')}</button>`;
  const [prev, next] = nav.querySelectorAll('button');
@@ -30,7 +15,6 @@ document.querySelectorAll('[data-rail]').forEach(el => {
  const sync = () => { prev.disabled = el.scrollLeft < 8; next.disabled = el.scrollLeft + el.clientWidth > el.scrollWidth - 8; };
  el.addEventListener('scroll', sync, {passive:true}); addEventListener('resize', sync); sync();
 });
-document.querySelectorAll('[data-pulls]').forEach(el => { el.innerHTML = el.dataset.pulls.split(',').map(pull).join(''); });
 document.querySelectorAll('[data-stars]').forEach(el => { el.outerHTML = stars(); });
 document.querySelectorAll('a[data-google]').forEach(a => { a.href = GOOGLE; a.target = '_blank'; a.rel = 'noopener'; });
 
@@ -159,7 +143,7 @@ document.querySelectorAll('[data-screen]').forEach(box => {
  sio.observe(box);
 });
 
-/* booking form (mockup: nothing is sent) */
+/* booking form: posts to data-endpoint when one is set (launch); the mockup sends nothing */
 document.querySelectorAll('.form').forEach(box => {
  const f = box.querySelector('form'); if (!f) return;
  const check = (name, ok) => { const fld = f.querySelector(`[name=${name}]`).closest('.field'); ok ? fld.removeAttribute('data-bad') : fld.setAttribute('data-bad',''); return ok; };
@@ -171,8 +155,12 @@ document.querySelectorAll('.form').forEach(box => {
   if (!okN) { nEl.focus(); return; } if (!okP) { pEl.focus(); return; }
   const pretty = phone.length === 10 ? `(${phone.slice(0,3)}) ${phone.slice(3,6)}-${phone.slice(6)}` : pEl.value;
   box.querySelector('[data-thanks]').textContent = `Thanks, ${name.split(' ')[0]}! Bobby or Michael will call you at ${pretty} to set up your free visit.`;
-  box.classList.add('sent');
-  box.querySelector('.done').focus();
+  const done = () => { box.classList.add('sent'); box.querySelector('.done').focus(); };
+  const to = f.dataset.endpoint; if (!to) { done(); return; }
+  const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+  const fd = new FormData(f), needs = fd.getAll('need').join(', '); fd.set('need', needs); fd.set('page', location.pathname);
+  fetch(to, {method:'POST', body:new URLSearchParams(fd).toString(), headers:{'Content-Type':'application/x-www-form-urlencoded'}}).then(r => { if (!r.ok) throw 0; done(); })
+   .catch(() => { btn.disabled = false; f.querySelector('.fine').textContent = "That didn't send. Please call (386) 403-1484 and we'll set up your visit."; });
  });
  f.querySelectorAll('input').forEach(i => i.addEventListener('input', () => i.closest('.field')?.removeAttribute('data-bad')));
 });
