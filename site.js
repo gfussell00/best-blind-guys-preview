@@ -73,7 +73,7 @@ document.querySelectorAll('.hero h1').forEach(h => {
 });
 
 /* sections fade up as they scroll in, a little staggered */
-const RV = '.head,.cards>li,.visit li,.trio>div,.steps li,.split>*,.story .wrap>*,.faq .intro,.faq details,.pulls>*,.compare,.glass>div,.rail,.reviews .top>*,.route .map,.route .foot,.lightband .wrap,.book .pitch,.bookring,.trust li,.memo,.note';
+const RV = '.head,.cards>li,.jobs>li,.visit li,.trio>div,.steps li,.split>*,.story .wrap>*,.faq .intro,.faq details,.pulls>*,.compare,.glass>div,.rail,.reviews .top>*,.route .map,.route .foot,.lightband .wrap,.book .pitch,.bookring,.trust li,.memo,.note';
 if (!reduce && hasIO) {
  const els = [...document.querySelectorAll(RV)].filter(e => !e.closest('.hero,.done'));
  els.forEach(e => {
@@ -92,6 +92,19 @@ if (!reduce && hasIO) {
  const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('open'); so.unobserve(e.target); } }), {threshold: .2});
  slats.forEach(s => so.observe(s));
 } else slats.forEach(s => s.classList.add('open'));
+
+/* job clips: play only while on screen, with a pause button */
+document.querySelectorAll('[data-clip]').forEach(box => {
+ const v = box.querySelector('video'); if (reduce || !hasIO) return;
+ v.controls = false; v.muted = true;
+ const b = document.createElement('button'); b.type = 'button'; box.appendChild(b);
+ let held = false;
+ const draw = () => { b.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'); b.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${v.paused ? 'M8 5v14l11-7z' : 'M7 5h4v14H7zM13 5h4v14h-4z'}"/></svg>`; };
+ const play = () => { const p = v.play(); if (p) p.catch(() => {}); };
+ v.addEventListener('play', draw); v.addEventListener('pause', draw); draw();
+ b.addEventListener('click', () => { held = !v.paused; v.paused ? play() : v.pause(); });
+ new IntersectionObserver(es => { es[0].isIntersecting ? held || play() : v.pause(); }, {threshold: .35}).observe(box);
+});
 
 /* count up to 5.0 */
 if (!reduce && hasIO) {

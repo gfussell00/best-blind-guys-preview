@@ -482,3 +482,23 @@ fieldset.field{border:0;margin:0 0 16px;padding:0}
 }
 /* SunPro line group labels (2026-12-20) */
 .deep .glh{font-family:'Figtree',system-ui,sans-serif;color:#f6c52a;font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin:36px 0 14px}
+
+/* job photos and clips from Bobby (2026-12-20) */
+.cards .tag{position:absolute;left:12px;top:12px;z-index:4;background:rgba(255,255,255,.94);color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.jobs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:36px 22px}
+.jobs.three{grid-template-columns:repeat(3,1fr);gap:28px}
+.jobs .photo img,.clip video{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.jobs .photo{margin-bottom:14px}
+.jobs h3{font-size:21px;margin-bottom:4px}
+.jobs p{color:var(--soft);font-size:16px;line-height:1.5}
+.split>.clip{width:100%;max-width:460px;margin-inline:auto}
+.photo.clip .tag{bottom:auto;top:16px}
+.clip button{position:absolute;right:12px;bottom:12px;z-index:4;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:var(--navy);display:grid;place-items:center;cursor:pointer}
+.clip button svg{width:20px;height:20px}
+.care .intro .photo{margin-top:26px}
+@media (max-height:1000px){.care .intro{position:static}}
+@media (max-width:980px){.jobs,.jobs.three{grid-template-columns:1fr 1fr;gap:28px 16px}}
+@media (max-width:620px){
+ .jobs,.jobs.three{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:4px 18px 18px;scrollbar-width:none}
+ .jobs li{flex:0 0 74%;scroll-snap-align:center}
+}
